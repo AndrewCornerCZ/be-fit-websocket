@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "express": "^5.2.1",
+    "prisma": "^6.0.0",
+    "socket.io": "^4.8.3",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.9",
+    "@types/ws": "^8.18.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "name": "my-socket-server",
+  "private": true,
+  "scripts": {
+    "build": "npm run prisma & tsc",
+    "postinstall": "prisma generate",
+    "start": "node dist/server.js",
+    "dev": "ts-node src/server.ts",
+    "prisma": "prisma generate && prisma db push"
+  },
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true
+  }
+}
